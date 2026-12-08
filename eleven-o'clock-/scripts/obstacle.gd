@@ -1,0 +1,14 @@
+extends Area2D
+
+var speed = 300.0
+
+func _process(delta):
+	position.x -= speed * delta
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		get_tree().call_deferred("reload_current_scene")
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()

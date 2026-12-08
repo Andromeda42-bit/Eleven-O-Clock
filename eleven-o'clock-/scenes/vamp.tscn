@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd6wpgrjpl1e0"]
 
-[ext_resource type="Script" uid="uid://f8pbrd4cnl88" path="res://scenes/vamp.gd" id="1_0rd3w"]
+[ext_resource type="Script" uid="uid://f8pbrd4cnl88" path="res://scripts/vamp.gd" id="1_0rd3w"]
 [ext_resource type="Texture2D" uid="uid://5vsx3747m1dk" path="res://assets/vampire1.png" id="1_r21b4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rd3w"]
@@ -8,7 +8,7 @@ size = Vector2(58, 238)
 
 [node name="vamp" type="Node2D" unique_id=102804935]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1995318212]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1995318212 groups=["Player"]]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_0rd3w")
 

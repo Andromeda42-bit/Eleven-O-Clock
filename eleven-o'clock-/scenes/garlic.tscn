@@ -1,13 +1,31 @@
 [gd_scene format=3 uid="uid://b73nimhlvn08w"]
 
 [ext_resource type="Texture2D" uid="uid://isi1fxbec1gl" path="res://assets/Garlic1.png" id="1_p5428"]
+[ext_resource type="Script" uid="uid://ci226u04p7ltp" path="res://scripts/garlic.gd" id="1_sc6fy"]
+
+[sub_resource type="GDScript" id="GDScript_p5428"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sc6fy"]
 radius = 57.00877
 
 [node name="garlic" type="Node2D" unique_id=1721147472]
+scale = Vector2(0.15, 0.15)
+script = SubResource("GDScript_p5428")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2099946052]
+script = ExtResource("1_sc6fy")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=531064387]
 texture = ExtResource("1_p5428")
@@ -15,3 +33,5 @@ texture = ExtResource("1_p5428")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=106800666]
 position = Vector2(-2, 30)
 shape = SubResource("CircleShape2D_sc6fy")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

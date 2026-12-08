@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://gubhqxi2d6tm"]
 
+[ext_resource type="Script" uid="uid://b1k408mj4pkpi" path="res://scripts/tomato.gd" id="1_pjj58"]
 [ext_resource type="Texture2D" uid="uid://3uhsj230x0ph" path="res://assets/tomato1.png" id="1_tsxsy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pjj58"]
 radius = 78.58753
 
 [node name="tomato" type="Node2D" unique_id=1456930098]
+scale = Vector2(0.5, 0.5)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1090969875]
+script = ExtResource("1_pjj58")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1184819897]
 texture = ExtResource("1_tsxsy")
@@ -15,3 +18,5 @@ texture = ExtResource("1_tsxsy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2040916626]
 position = Vector2(-6, 5)
 shape = SubResource("CircleShape2D_pjj58")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
