@@ -1,3 +1,28 @@
 [gd_scene format=3 uid="uid://cistbmfqmp3il"]
 
+[ext_resource type="Texture2D" uid="uid://cff3sh3ot54ej" path="res://assets/sky1.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cr3rilbfrcda" path="res://assets/road2.png" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cd6wpgrjpl1e0" path="res://scenes/vamp.tscn" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(685, 105)
+
 [node name="Node2D" type="Node2D" unique_id=1486870580]
+
+[node name="Backround" type="Sprite2D" parent="." unique_id=1652075823]
+texture_filter = 1
+position = Vector2(320, 180)
+texture = ExtResource("1_ig7tw")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1422220704]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1152433879]
+position = Vector2(320, 180)
+texture = ExtResource("2_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1872382212]
+position = Vector2(309.5, 318.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="vamp" parent="." unique_id=102804935 instance=ExtResource("3_h2yge")]
+position = Vector2(47, 218)

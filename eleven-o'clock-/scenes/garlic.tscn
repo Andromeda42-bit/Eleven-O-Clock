@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b73nimhlvn08w"]
+
+[ext_resource type="Texture2D" uid="uid://isi1fxbec1gl" path="res://assets/Garlic1.png" id="1_p5428"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sc6fy"]
+radius = 57.00877
+
+[node name="garlic" type="Node2D" unique_id=1721147472]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2099946052]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=531064387]
+texture = ExtResource("1_p5428")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=106800666]
+position = Vector2(-2, 30)
+shape = SubResource("CircleShape2D_sc6fy")
