@@ -21,7 +21,8 @@ func _process(delta: float) -> void:
 radius = 57.00877
 
 [node name="garlic" type="Node2D" unique_id=1721147472]
-scale = Vector2(0.15, 0.15)
+position = Vector2(-0.99999994, 0)
+scale = Vector2(0.25, 0.25)
 script = SubResource("GDScript_p5428")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2099946052]

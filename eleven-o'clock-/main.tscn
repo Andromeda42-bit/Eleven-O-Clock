@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cr3rilbfrcda" path="res://assets/road2.png" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cd6wpgrjpl1e0" path="res://scenes/vamp.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://gubhqxi2d6tm" path="res://scenes/tomato.tscn" id="4_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://b73nimhlvn08w" path="res://scenes/garlic.tscn" id="6_7mycd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(685, 105)
@@ -29,11 +28,7 @@ position = Vector2(309.5, 318.5)
 shape = SubResource("RectangleShape2D_h2yge")
 
 [node name="vamp" parent="." unique_id=102804935 instance=ExtResource("3_h2yge")]
-position = Vector2(47, 218)
-
-[node name="tomato" parent="." unique_id=1456930098 instance=ExtResource("4_1bvp3")]
-position = Vector2(412, 257)
-scale = Vector2(0.15, 0.15)
+position = Vector2(91, 220)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1719339412]
 
@@ -52,5 +47,11 @@ offset_top = 9.0
 offset_right = 55.0
 offset_bottom = 32.0
 
-[node name="garlic" parent="." unique_id=1721147472 instance=ExtResource("6_7mycd")]
-position = Vector2(295, 256)
+[node name="obsttimer" type="Timer" parent="." unique_id=1289855448]
+wait_time = 2.0
+autostart = true
+
+[node name="tomato" parent="." unique_id=1456930098 instance=ExtResource("4_1bvp3")]
+position = Vector2(184, 260)
+
+[connection signal="timeout" from="obsttimer" to="." method="_on_obsttimer_timeout"]

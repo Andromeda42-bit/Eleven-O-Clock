@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://5txbq3os805t"]
 
-[ext_resource type="Texture2D" uid="uid://uyxajd4lb5wc" path="res://icon.svg" id="1_7ukg5"]
 [ext_resource type="Script" uid="uid://da4jf8fiv1f6x" path="res://scripts/obstacle.gd" id="1_drdry"]
+[ext_resource type="Texture2D" uid="uid://cal2scwa4umks" path="res://assets/grave1.png" id="2_drdry"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
 size = Vector2(116, 118)
 
 [node name="obstacle" type="Node2D" unique_id=496771966]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.4, 0.4)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1561774513]
 script = ExtResource("1_drdry")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=74167577]
-texture = ExtResource("1_7ukg5")
+texture = ExtResource("2_drdry")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1138226923]
 shape = SubResource("RectangleShape2D_drdry")
