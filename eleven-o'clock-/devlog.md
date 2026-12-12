@@ -18,3 +18,9 @@ This file documents my progress with my game called "Eleven O'Clock" for the MFG
 ## 11 December 2026
  - Added the spawner that spawns the obstacle, tomate and garlic with a 50/30/20 % chance of spawning each
  - The Blood Amp system now makes the objects spawn more often/less and makes the objects faster/slower depending on its level
+
+## 12 December 2026
+ - Added the moving backrounds in the back
+ - Added the score system
+ - Added vaampire animations
+ - Added the 'Game Over' screen
