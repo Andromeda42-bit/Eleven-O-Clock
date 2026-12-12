@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://ciajp806w4ihr" path="res://scripts/main.gd" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://cff3sh3ot54ej" path="res://assets/sky1.png" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cr3rilbfrcda" path="res://assets/road2.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bdlovbxwwbllv" path="res://assets/m1.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bbgccdlmyg2gn" path="res://assets/m2.png" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://cd6wpgrjpl1e0" path="res://scenes/vamp.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://gubhqxi2d6tm" path="res://scenes/tomato.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://pinh6d0nboc3" path="res://scripts/movingbgfar.gd" id="4_5vw27"]
+[ext_resource type="Script" uid="uid://b7o0d8qjykfkf" path="res://movingbgclose.gd" id="4_272bh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(685, 105)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(133, 119)
 
 [node name="Node2D" type="Node2D" unique_id=1486870580]
 script = ExtResource("1_7mycd")
@@ -16,6 +22,28 @@ script = ExtResource("1_7mycd")
 texture_filter = 1
 position = Vector2(320, 180)
 texture = ExtResource("1_ig7tw")
+
+[node name="movingbgfar" type="Sprite2D" parent="." unique_id=88874609]
+texture_filter = 1
+position = Vector2(320, 179)
+texture = ExtResource("3_272bh")
+script = ExtResource("4_5vw27")
+
+[node name="movingbgfar2" type="Sprite2D" parent="." unique_id=1332137040]
+texture_filter = 1
+position = Vector2(959, 181)
+texture = ExtResource("3_272bh")
+
+[node name="movingbgclose" type="Sprite2D" parent="." unique_id=1514735139]
+texture_filter = 1
+position = Vector2(320, 181)
+texture = ExtResource("3_7mycd")
+script = ExtResource("4_272bh")
+
+[node name="movingbgclose2" type="Sprite2D" parent="." unique_id=1743142248]
+texture_filter = 1
+position = Vector2(960, 181)
+texture = ExtResource("3_7mycd")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1422220704]
 
@@ -28,7 +56,7 @@ position = Vector2(309.5, 318.5)
 shape = SubResource("RectangleShape2D_h2yge")
 
 [node name="vamp" parent="." unique_id=102804935 instance=ExtResource("3_h2yge")]
-position = Vector2(91, 220)
+position = Vector2(149, 215)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1719339412]
 
@@ -47,11 +75,70 @@ offset_top = 9.0
 offset_right = 55.0
 offset_bottom = 32.0
 
+[node name="Score" type="Label" parent="UI" unique_id=1073560083]
+anchors_preset = -1
+anchor_left = 0.92700005
+anchor_top = 0.032
+anchor_right = 0.92700005
+anchor_bottom = 0.032
+offset_left = -61.28003
+offset_top = -1.5200005
+offset_right = -21.28003
+offset_bottom = 21.48
+
+[node name="Control" type="Control" parent="UI" unique_id=252222443]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BAckround" type="ColorRect" parent="UI/Control" unique_id=701755630]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09660492, 0.0788747, 0.49146897, 0.5686275)
+
+[node name="Score" type="Label" parent="UI/Control" unique_id=587624005]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 134.0
+offset_right = 297.0
+offset_bottom = 157.0
+
+[node name="Restart" type="Button" parent="UI/Control" unique_id=1033698016]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 258.0
+offset_top = 178.0
+offset_right = 359.0
+offset_bottom = 206.0
+
+[node name="Gameover" type="Label" parent="UI/Control" unique_id=7904010]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 95.0
+offset_right = 369.0
+offset_bottom = 119.0
+text = "YOU LOST!"
+
 [node name="obsttimer" type="Timer" parent="." unique_id=1289855448]
 wait_time = 2.0
 autostart = true
 
-[node name="tomato" parent="." unique_id=1456930098 instance=ExtResource("4_1bvp3")]
-position = Vector2(184, 260)
+[node name="Scoredetector" type="Area2D" parent="." unique_id=745267968]
+collision_mask = 2
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scoredetector" unique_id=409515779]
+position = Vector2(72, 212)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[connection signal="pressed" from="UI/Control/Restart" to="." method="_on_restart_pressed"]
 [connection signal="timeout" from="obsttimer" to="." method="_on_obsttimer_timeout"]
+[connection signal="area_entered" from="Scoredetector" to="." method="_on_scoredetector_area_entered"]

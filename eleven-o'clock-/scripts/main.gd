@@ -7,7 +7,12 @@ var blood: int = 5
 @onready var blood_bar = $UI/ProgressBar
 @onready var blood_label = $UI/Label
 @onready var timerobs = $obsttimer
+@onready var scorelabel = $UI/Score
+@onready var gameoverscreen = $UI/Control
+@onready var finalscore = $UI/Control/Score
+@onready var button = $UI/Control/Restart
 
+var score: int = 0
 
 func spawn_obj():
 	var chance = randi_range(1, 100)
@@ -39,6 +44,7 @@ func decr_blood(amount: int):
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_blood()
+	update_score()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -55,20 +61,57 @@ func get_game_speed():
 	elif blood  <= 5:
 		return 1.0
 	elif blood <= 8:
-		return 1.2
+		return 1.5
 	elif blood <= 10:
-		return 1.4
+		return 1.8
 	elif blood <= 11:
-		return 1.6
+		return 2.4
 
+func get_jump_speed():
+	if blood <= 2:
+		return 0.7
+	elif blood <= 10:
+		return 1.0
+	elif blood <= 11:
+		return 2.0
+		
 func update_spwan_rate():
 	if blood <= 2:
 		timerobs.wait_time = 2.5
 	elif blood <= 5:
 		timerobs.wait_time = 2.0
 	elif blood <= 8:
-		timerobs.wait_time = 1.6
+		timerobs.wait_time = 1.2
 	elif blood <= 10:
-		timerobs.wait_time = 1.3
-	elif blood <= 11:
 		timerobs.wait_time = 1.0
+	elif blood <= 11:
+		timerobs.wait_time = 0.8
+
+func update_score():
+	scorelabel.text = "Score:" +str(score)
+
+func add_score(amount: int):
+	score = score + amount
+	update_score()
+
+func decr_score(amount: int):
+	score = score - amount
+	update_score()
+
+
+func _on_scoredetector_area_entered(area: Area2D) -> void:
+	if area.is_in_group("obstacles"): 
+		add_score(5)
+
+func game_over():
+	get_tree().paused = true
+	timerobs.stop()
+	gameoverscreen.visible = true
+	finalscore.text = "Final score:" + str(score)
+	button.text = "Restart"
+	
+
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()

@@ -6,10 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
 size = Vector2(116, 118)
 
-[node name="obstacle" type="Node2D" unique_id=496771966]
+[node name="obstacle" type="Node2D" unique_id=496771966 groups=["obstacles"]]
 scale = Vector2(0.4, 0.4)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1561774513]
+[node name="Area2D" type="Area2D" parent="." unique_id=1561774513 groups=["obstacles"]]
+collision_layer = 2
 script = ExtResource("1_drdry")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=74167577]
