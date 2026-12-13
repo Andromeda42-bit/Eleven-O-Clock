@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ckyhlql53j7gv"]
+
+[ext_resource type="Script" uid="uid://bgjyimrorwwxe" path="res://scripts/how_to_play.gd" id="1_30apa"]
+[ext_resource type="Texture2D" uid="uid://cff3sh3ot54ej" path="res://assets/sky1.png" id="1_88ieg"]
+[ext_resource type="FontFile" uid="uid://cur6dw35cxj47" path="res://assets/gothic_war/Gothic War.otf" id="2_30apa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xkrkv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wi5qh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e0xnd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m8x0n"]
+font = ExtResource("2_30apa")
+font_size = 40
+
+[node name="How to play" type="Control" unique_id=128373745]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_30apa")
+
+[node name="Sky1" type="Sprite2D" parent="." unique_id=1199863808]
+position = Vector2(320, 179)
+texture = ExtResource("1_88ieg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=284217963]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 126.0
+offset_right = 605.0
+offset_bottom = 350.0
+theme_override_fonts/normal_font = ExtResource("2_30apa")
+theme_override_font_sizes/normal_font_size = 25
+text = "your goal is to  survive as long as possible, collect points and to keep the 'blood meter' under control.
+  Press 'space' to jump over obstacles.
+  tomatoes increase the 'blood meter' which makes the vampire faster. collect them to increae your score by 2
+  collecting garlics will decrease your score by 2 and make you slower. be sure to avoid them
+
+"
+
+[node name="backd" type="Button" parent="." unique_id=1429063830]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 13.0
+offset_right = 135.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("2_30apa")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xkrkv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wi5qh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e0xnd")
+text = "back"
+
+[node name="Label" type="Label" parent="." unique_id=1391760405]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 75.0
+offset_right = 172.0
+offset_bottom = 121.0
+text = "How to play"
+label_settings = SubResource("LabelSettings_m8x0n")
+
+[connection signal="pressed" from="backd" to="." method="_on_backd_pressed"]

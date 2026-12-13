@@ -11,7 +11,7 @@ var blood: int = 5
 @onready var gameoverscreen = $UI/Control
 @onready var finalscore = $UI/Control/Score
 @onready var button = $UI/Control/Restart
-
+@onready var mainmusic = $AudioStreamPlayer2D
 var score: int = 0
 
 func spawn_obj():
@@ -26,12 +26,13 @@ func spawn_obj():
 		new_obj = garlic.instantiate()
 	add_child(new_obj)
 	new_obj.position = Vector2 (680, 250)
-
-
+	
 func update_blood():
 	blood_bar.value = blood
-	blood_label.text = "BLOOD:" + str(blood) + "/11"
+	blood_label.text = "BLOOD:" + str(blood) + " out of 11"
 	update_spwan_rate()
+	mainmusic.pitch_scale = 1.0 + (float(blood)/11.0)*0.5
+
 
 func inc_blood(amount: int):
 	blood = min(blood + amount, 11)
@@ -45,6 +46,7 @@ func decr_blood(amount: int):
 func _ready() -> void:
 	update_blood()
 	update_score()
+	mainmusic.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -83,7 +85,7 @@ func update_spwan_rate():
 	elif blood <= 8:
 		timerobs.wait_time = 1.2
 	elif blood <= 10:
-		timerobs.wait_time = 1.0
+		timerobs.wait_time = 1.1
 	elif blood <= 11:
 		timerobs.wait_time = 0.8
 
@@ -108,10 +110,14 @@ func game_over():
 	timerobs.stop()
 	gameoverscreen.visible = true
 	finalscore.text = "Final score:" + str(score)
-	button.text = "Restart"
 	
 
 
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_back_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

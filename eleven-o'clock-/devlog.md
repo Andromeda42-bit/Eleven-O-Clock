@@ -24,3 +24,9 @@ This file documents my progress with my game called "Eleven O'Clock" for the MFG
  - Added the score system
  - Added vaampire animations
  - Added the 'Game Over' screen
+
+## 13 December 2026
+ - Added the main menu, the how to play menu and the credits menu
+ - Added music (that speeds up once the vampire accumulates a lot of blood)
+ - Added custom sprite for the vampire once the player reaches 'Blood Amp' level 11
+ - Improved the 'game over menu'

@@ -1,5 +1,8 @@
 extends CharacterBody2D
 @onready var main = get_tree().current_scene
+@onready var normal = $normal
+@onready var overdrive = $overdrive
+
 
 var SPEED = 400.0
 var JUMP_VELOCITY = -450.0
@@ -15,3 +18,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY * main.get_jump_speed()
 
 	move_and_slide()
+	if main.blood ==11:
+		activate_overdrive()
+	else:
+		normal.visible = true
+		overdrive.visible = false
+
+func activate_overdrive():
+	normal.visible = false
+	overdrive.visible = true

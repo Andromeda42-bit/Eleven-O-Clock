@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b2vqdod42pgd5"]
+
+[ext_resource type="Texture2D" uid="uid://cff3sh3ot54ej" path="res://assets/sky1.png" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://bw08dld0cynby" path="res://scripts/credits.gd" id="1_0ctdu"]
+[ext_resource type="FontFile" uid="uid://cur6dw35cxj47" path="res://assets/gothic_war/Gothic War.otf" id="2_2ckv8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ctdu"]
+font = ExtResource("2_2ckv8")
+font_size = 40
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ckv8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ctdu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2fbfq"]
+
+[node name="credits" type="Control" unique_id=230970616]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ctdu")
+
+[node name="Sky1" type="Sprite2D" parent="." unique_id=464496892]
+position = Vector2(319, 181)
+texture = ExtResource("1_0bpdh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1163291187]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 118.0
+offset_right = 596.0
+offset_bottom = 361.0
+theme_override_fonts/normal_font = ExtResource("2_2ckv8")
+theme_override_font_sizes/normal_font_size = 25
+text = "All of the assets in this game were made by me, exceot for the music.
+
+main menu theme; \"violin theme (HQ)\" by kuyf101 on freesound.org
+
+main game theme; The End of Everything - death game over edm beat game by melodyayresgriffiths on pixabay.com
+
+'you lost' menu theme; Church Organ 8 bar loop 100 bpm by smekk on freesound.org"
+
+[node name="credits" type="Label" parent="." unique_id=50238496]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 64.0
+offset_right = 192.0
+offset_bottom = 107.0
+text = "Credits"
+label_settings = SubResource("LabelSettings_0ctdu")
+
+[node name="backf" type="Button" parent="." unique_id=1246631493]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 112.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("2_2ckv8")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ckv8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0ctdu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2fbfq")
+text = "back"
+
+[connection signal="pressed" from="backf" to="." method="_on_backf_pressed"]

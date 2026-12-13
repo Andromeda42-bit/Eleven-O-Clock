@@ -16,4 +16,4 @@ func _process(delta: float) -> void:
 	if position.x <= -320:
 		position.x = bg2.position.x + bgwidth
 	if bg2.position.x <=-320: 
-		bg2.position = position.x + bgwidth
+		bg2.position.x = position.x + bgwidth

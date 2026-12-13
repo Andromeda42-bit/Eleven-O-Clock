@@ -1,0 +1,17 @@
+# Eleven o'clock
+
+## what is it?
+This is my game submission for the MFG Gambler's jam.
+
+## Core gameplay
+ - The game is an endless runner where you play as a vampire. The vampire has a special blood meter called the 'Blood amp' that goes up to 11. 
+ - Collect tomatoes to increase your score by 2 and the level of the 'Blood Amp'. The more the level rises, the faster the game gets.
+ - Collecting garlics will decrease the 'Blood Amp' by 1 and the score by 2
+ - When the level of 'Blood Amp' reaches 11, the vampire will enter the 'Overdrive state' where they will move really fast and jump really high. It's really easy to crash into obstacles and loose, so you have to be really carefull.
+ - The goal is to survive as long as possible
+
+## Controls
+ - Press SPACE to make the vampire jump
+
+## AI disclosure
+ - No AI was used for code or assets

@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://crldq4wev6jx1"]
+
+[ext_resource type="Script" uid="uid://djc835b2025xl" path="res://scripts/main_menu.gd" id="1_oa1go"]
+[ext_resource type="Texture2D" uid="uid://cff3sh3ot54ej" path="res://assets/sky1.png" id="1_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://bbgccdlmyg2gn" path="res://assets/m2.png" id="2_oa1go"]
+[ext_resource type="Texture2D" uid="uid://bdlovbxwwbllv" path="res://assets/m1.png" id="3_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://cmg4equ3obaxs" path="res://assets/logo.png" id="4_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://cr3rilbfrcda" path="res://assets/road2.png" id="5_5dd4i"]
+[ext_resource type="FontFile" uid="uid://cur6dw35cxj47" path="res://assets/gothic_war/Gothic War.otf" id="6_lgwnu"]
+[ext_resource type="AudioStream" uid="uid://dmt1ticetdyhp" path="res://assets/530423__kuyf101__violin-theme-hq.wav" id="8_tbmy8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flqon"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rcqid"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ajci"]
+
+[node name="Main menu" type="Control" unique_id=425853628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oa1go")
+
+[node name="backround" type="Sprite2D" parent="." unique_id=27960578]
+texture_filter = 1
+position = Vector2(320, 180)
+texture = ExtResource("1_rtw2f")
+
+[node name="M2" type="Sprite2D" parent="." unique_id=2742196]
+position = Vector2(320, 181)
+texture = ExtResource("2_oa1go")
+
+[node name="M1" type="Sprite2D" parent="." unique_id=897752991]
+position = Vector2(319, 181)
+texture = ExtResource("3_tbmy8")
+
+[node name="logo" type="Sprite2D" parent="." unique_id=463138799]
+position = Vector2(501, 122.99999)
+scale = Vector2(0.84765625, 0.80078125)
+texture = ExtResource("4_jk1qb")
+
+[node name="Road2" type="Sprite2D" parent="." unique_id=322962402]
+position = Vector2(320, 180)
+texture = ExtResource("5_5dd4i")
+
+[node name="play" type="Button" parent="." unique_id=413183712]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 149.0
+offset_right = 541.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(0.64002943, 0.24412164, 0.24060965, 1)
+theme_override_colors/font_pressed_color = Color(0.701496, 0.16410273, 0.108175, 1)
+theme_override_colors/font_hover_color = Color(0.5529412, 0.03529412, 0.03137255, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_lgwnu")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flqon")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1ajci")
+text = "Play"
+
+[node name="howtoplay" type="Button" parent="." unique_id=2042584156]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 195.0
+offset_right = 561.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0.64002943, 0.24412164, 0.24060965, 1)
+theme_override_colors/font_pressed_color = Color(0.701496, 0.16410273, 0.108175, 1)
+theme_override_colors/font_hover_color = Color(0.5529412, 0.03529412, 0.03137255, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_lgwnu")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flqon")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1ajci")
+text = "how to play"
+
+[node name="credits" type="Button" parent="." unique_id=1570135819]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 244.0
+offset_right = 536.0
+offset_bottom = 287.0
+theme_override_colors/font_color = Color(0.64002943, 0.24412164, 0.24060965, 1)
+theme_override_colors/font_pressed_color = Color(0.701496, 0.16410273, 0.108175, 1)
+theme_override_colors/font_hover_color = Color(0.5529412, 0.03529412, 0.03137255, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_lgwnu")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flqon")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rcqid")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1ajci")
+text = "credits"
+
+[node name="menusong" type="AudioStreamPlayer2D" parent="." unique_id=1158983075]
+stream = ExtResource("8_tbmy8")
+autoplay = true
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="howtoplay" to="." method="_on_howtoplay_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]

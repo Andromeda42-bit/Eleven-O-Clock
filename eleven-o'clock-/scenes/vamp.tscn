@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://f8pbrd4cnl88" path="res://scripts/vamp.gd" id="1_0rd3w"]
 [ext_resource type="Texture2D" uid="uid://uafxy67so30q" path="res://assets/sprite_sheet (14).png" id="2_0rd3w"]
+[ext_resource type="Texture2D" uid="uid://dp710twj11u55" path="res://assets/sprite_sheet (15).png" id="3_uyva2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uyva2"]
 atlas = ExtResource("2_0rd3w")
@@ -35,6 +36,38 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh354"]
+atlas = ExtResource("3_uyva2")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18kep"]
+atlas = ExtResource("3_uyva2")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8d40"]
+atlas = ExtResource("3_uyva2")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nohl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh354")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18kep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8d40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18kep")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rd3w"]
 size = Vector2(58, 238)
 
@@ -44,12 +77,19 @@ size = Vector2(58, 238)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_0rd3w")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=65487849]
+[node name="normal" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=65487849]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_eh354")
 autoplay = "default"
 frame = 2
 frame_progress = 0.2413319
+flip_h = true
+
+[node name="overdrive" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1617509888]
+visible = false
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_1nohl")
+autoplay = "default"
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1953841691]
