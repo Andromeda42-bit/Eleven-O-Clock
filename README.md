@@ -15,3 +15,12 @@ This is my game submission for the MFG Gambler's jam.
 
 ## AI disclosure
  - No AI was used for code or assets
+
+## Run
+ - To run the game, visit my itch.io page: https://paranoid-dev.itch.io/eleven-oclock
+
+## Credits
+ - All of the assets where madde by me except for the music.
+ - Main menu theme: "Violin theme (HQ)" by kuyif 101 on freesound.org, link to their profile: https://freesound.org/people/kuyf101/
+ - Main game theme: "The end of everything - death game over beat game" by melodyayresgriffiths on pixabay.com, link to their profile: https://pixabay.com/users/melodyayresgriffiths-27269767/
+ - 'Game over' screen theme: "Church organ 8 bar loop 100bpm" by smekk on freesound.org, link to their profile: https://freesound.org/people/smekk/
